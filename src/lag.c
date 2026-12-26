@@ -826,18 +826,18 @@ void gen_mat_rot_x(FILE *stream, size_t n, Type type, bool impl)
     fgenf(stream, "{");
     fgenf(stream, "    %s m = %s();", mat_type(n, n, type), mat_func(n, n, type, "id"));
     if (type == TYPE_FLOAT) {
-        fgenf(stream, "    m._22 = cosf(angle);");
-        fgenf(stream, "    m._23 = -sinf(angle);");
-        fgenf(stream, "    m._32 = sinf(angle);");
-        fgenf(stream, "    m._33 = cosf(angle);");
+        fgenf(stream, "    float c = cosf(angle);");
+        fgenf(stream, "    float s = sinf(angle);");
     } else if (type == TYPE_DOUBLE) {
-        fgenf(stream, "    m._22 = cos(angle);");
-        fgenf(stream, "    m._23 = -sin(angle);");
-        fgenf(stream, "    m._32 = sin(angle);");
-        fgenf(stream, "    m._33 = cos(angle);");
+        fgenf(stream, "    double c = cos(angle);");
+        fgenf(stream, "    double s = sin(angle);");
     } else {
-        UNREACHABLE("gen_mat_rot_z: type");
+        UNREACHABLE("gen_mat_rot_x: type");
     }
+    fgenf(stream, "    m._22 = c;");
+    fgenf(stream, "    m._23 = -s;");
+    fgenf(stream, "    m._32 = s;");
+    fgenf(stream, "    m._33 = c;");
     fgenf(stream, "    return m;");
     fgenf(stream, "}");
     fgen_line_break(stream);
@@ -857,18 +857,18 @@ void gen_mat_rot_y(FILE *stream, size_t n, Type type, bool impl)
     fgenf(stream, "{");
     fgenf(stream, "    %s m = %s();", mat_type(n, n, type), mat_func(n, n, type, "id"));
     if (type == TYPE_FLOAT) {
-        fgenf(stream, "    m._11 = cosf(angle);");
-        fgenf(stream, "    m._13 = sinf(angle);");
-        fgenf(stream, "    m._31 = -sinf(angle);");
-        fgenf(stream, "    m._33 = cosf(angle);");
+        fgenf(stream, "    float c = cosf(angle);");
+        fgenf(stream, "    float s = sinf(angle);");
     } else if (type == TYPE_DOUBLE) {
-        fgenf(stream, "    m._11 = cos(angle);");
-        fgenf(stream, "    m._13 = sin(angle);");
-        fgenf(stream, "    m._31 = -sin(angle);");
-        fgenf(stream, "    m._33 = cos(angle);");
+        fgenf(stream, "    double c = cos(angle);");
+        fgenf(stream, "    double s = sin(angle);");
     } else {
-        UNREACHABLE("gen_mat_rot_z: type");
+        UNREACHABLE("gen_mat_rot_y: type");
     }
+    fgenf(stream, "    m._11 = c;");
+    fgenf(stream, "    m._13 = s;");
+    fgenf(stream, "    m._31 = -s;");
+    fgenf(stream, "    m._33 = c;");
     fgenf(stream, "    return m;");
     fgenf(stream, "}");
     fgen_line_break(stream);
@@ -896,18 +896,18 @@ void gen_mat_rot_z(FILE *stream, size_t n, Type type, bool impl)
         fgenf(stream, "    %s m = %s();", mat_type(n, n, type), mat_func(n, n, type, "id"));
     }
     if (type == TYPE_FLOAT) {
-        fgenf(stream, "    m._11 = cosf(angle);");
-        fgenf(stream, "    m._12 = -sinf(angle);");
-        fgenf(stream, "    m._21 = sinf(angle);");
-        fgenf(stream, "    m._22 = cosf(angle);");
+        fgenf(stream, "    float c = cosf(angle);");
+        fgenf(stream, "    float s = sinf(angle);");
     } else if (type == TYPE_DOUBLE) {
-        fgenf(stream, "    m._11 = cos(angle);");
-        fgenf(stream, "    m._12 = -sin(angle);");
-        fgenf(stream, "    m._21 = sin(angle);");
-        fgenf(stream, "    m._22 = cos(angle);");
+        fgenf(stream, "    double c = cos(angle);");
+        fgenf(stream, "    double s = sin(angle);");
     } else {
         UNREACHABLE("gen_mat_rot_z: type");
     }
+    fgenf(stream, "    m._11 = c;");
+    fgenf(stream, "    m._12 = -s;");
+    fgenf(stream, "    m._21 = s;");
+    fgenf(stream, "    m._22 = c;");
     fgenf(stream, "    return m;");
     fgenf(stream, "}");
     fgen_line_break(stream);
